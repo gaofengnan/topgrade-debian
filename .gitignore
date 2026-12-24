@@ -1,0 +1,19 @@
+# .deb Packages
+*.deb
+
+# Source packages
+*.dsc
+*.orig.tar.gz
+*.debian.tar.xz
+
+# Downloaded / extracted upstream release artifacts
+topgrade_*_amd64/
+topgrade_*_arm64/
+topgrade_*_armhf/
+topgrade-*/
+/usr/
+/DEBIAN/
+
+.idea/*
+.DS_Store
+/t/

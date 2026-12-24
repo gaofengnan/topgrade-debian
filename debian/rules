@@ -1,0 +1,43 @@
+#!/usr/bin/make -f
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+TOPGRADE_VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/[-~].*//')
+TOPGRADE_RELEASE := topgrade_$(TOPGRADE_VERSION)_$(DEB_HOST_ARCH)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+# Upstream's .deb, not its tarball: the .deb is built without the self-update
+# feature and carries the man page and completions upstream generates in CI.
+override_dh_auto_build:
+	@case "$(DEB_HOST_ARCH)" in \
+		amd64|arm64|armhf) ;; \
+		*) echo "Unsupported architecture: $(DEB_HOST_ARCH)"; exit 1 ;; \
+	esac; \
+	echo "Downloading $(TOPGRADE_RELEASE).deb..."; \
+	wget -q "https://github.com/topgrade-rs/topgrade/releases/download/v$(TOPGRADE_VERSION)/$(TOPGRADE_RELEASE).deb"; \
+	dpkg-deb -x "$(TOPGRADE_RELEASE).deb" "$(TOPGRADE_RELEASE)"; \
+	rm -f "$(TOPGRADE_RELEASE).deb"; \
+	[ -f "$(TOPGRADE_RELEASE)/usr/bin/topgrade" ] || { echo "Unexpected package layout: $(TOPGRADE_RELEASE)/usr/bin/topgrade not found"; exit 1; }
+
+override_dh_auto_install:
+	install -D -m 755 "$(TOPGRADE_RELEASE)/usr/bin/topgrade" debian/topgrade/usr/bin/topgrade
+	install -D -m 644 "$(TOPGRADE_RELEASE)/usr/share/man/man1/topgrade.1.gz" debian/topgrade/usr/share/man/man1/topgrade.1.gz
+	install -D -m 644 "$(TOPGRADE_RELEASE)/usr/share/bash-completion/completions/topgrade" debian/topgrade/usr/share/bash-completion/completions/topgrade
+	install -D -m 644 "$(TOPGRADE_RELEASE)/usr/share/zsh/vendor-completions/_topgrade" debian/topgrade/usr/share/zsh/vendor-completions/_topgrade
+	install -D -m 644 "$(TOPGRADE_RELEASE)/usr/share/fish/vendor_completions.d/topgrade.fish" debian/topgrade/usr/share/fish/vendor_completions.d/topgrade.fish
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf topgrade_*_amd64 topgrade_*_arm64 topgrade_*_armhf topgrade_*.deb || true
+
+# Prebuilt upstream binary: keep it as shipped
+override_dh_strip:
+
+override_dh_dwz:
+
+override_dh_shlibdeps:
+
+override_dh_makeshlibs:

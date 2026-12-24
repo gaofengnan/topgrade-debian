@@ -1,0 +1,25 @@
+Source: topgrade
+Section: utils
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), wget, ca-certificates
+Standards-Version: 4.6.2
+Homepage: https://github.com/topgrade-rs/topgrade
+Rules-Requires-Root: no
+
+Package: topgrade
+Architecture: amd64 arm64 armhf
+Depends: ${misc:Depends}, libc6 (>= 2.39), libgcc-s1
+Suggests: sudo
+Description: upgrade all the things: one command for every package manager
+ Topgrade detects which package managers and tools are installed and runs
+ the right update command for each of them in turn: apt, flatpak, snap,
+ firmware (fwupd), cargo, pipx, npm, rustup, Vim and Neovim plugins,
+ containers, git repositories and many more, with a summary at the end.
+ .
+ This package repackages upstream's .deb, which is built without topgrade's
+ self-update step, so topgrade is updated through apt like everything else.
+ Skip steps with "topgrade --disable <step>" or disable = [...] in
+ ~/.config/topgrade.toml ("topgrade --edit-config" opens it), and preview a
+ run with "topgrade --dry-run". A man page and shell completions for bash,
+ zsh and fish are included.
