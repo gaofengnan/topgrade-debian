@@ -22,7 +22,7 @@ echo "Creating the source package for topgrade ${topgrade_VERSION}-${BUILD_VERSI
 # archive download is byte-identical next time. Reuse the earlier release's copy.
 if [ ! -f "$ORIG_TARBALL" ]; then
     for ((b = BUILD_VERSION - 1; b >= 1; b--)); do
-        if wget -q "https://github.com/dariogriffo/topgrade-debian/releases/download/${topgrade_VERSION}%2B${b}/${ORIG_TARBALL}" -O "$ORIG_TARBALL"; then
+        if wget -q "https://github.com/gaofengnan/topgrade-debian/releases/download/${topgrade_VERSION}%2B${b}/${ORIG_TARBALL}" -O "$ORIG_TARBALL"; then
             echo "  Reusing $ORIG_TARBALL from release ${topgrade_VERSION}+${b}"
             break
         fi
@@ -40,7 +40,7 @@ else
 fi
 
 build_source_package() {
-    local FULL_VERSION="${topgrade_VERSION}-${BUILD_VERSION}~griffo"
+    local FULL_VERSION="${topgrade_VERSION}-${BUILD_VERSION}~gaofn"
 
     echo "  Building source package ${FULL_VERSION}..."
 
@@ -59,7 +59,7 @@ topgrade (${FULL_VERSION}) stable; urgency=medium
 
   * New upstream release ${topgrade_VERSION}.
 
- -- Dario Griffo <dariogriffo@gmail.com>  $(date -R)
+ -- Fengnan Gao <gao.fengnan@gmail.com>  $(date -R)
 EOF2
 
     # Build source package (.dsc + .debian.tar.xz); reuses existing .orig.tar.gz

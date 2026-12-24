@@ -1,10 +1,10 @@
 Source: topgrade
 Section: utils
 Priority: optional
-Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Maintainer: Fengnan Gao <gao.fengnan@gmail.com>
 Homepage: https://github.com/topgrade-rs/topgrade
 Package: topgrade
-Version: topgrade_VERSION-BUILD_VERSION~griffo
+Version: topgrade_VERSION-BUILD_VERSION~gaofn
 Architecture: SUPPORTED_ARCHITECTURES
 Depends: libc6 (>= 2.39), libgcc-s1
 Suggests: sudo
